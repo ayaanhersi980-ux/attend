@@ -29,4 +29,8 @@ export const api = {
   getEmployeeTodayStatus: (id) => request(`/attendance/employee/${id}/today`),
   checkIn: (employee_id) => request('/attendance/check-in', { method: 'POST', body: JSON.stringify({ employee_id }) }),
   checkOut: (employee_id) => request('/attendance/check-out', { method: 'POST', body: JSON.stringify({ employee_id }) }),
+  getLeaves: () => request('/leaves'),
+  createLeave: (body) => request('/leaves', { method: 'POST', body: JSON.stringify(body) }),
+  updateLeaveStatus: (id, status) => request(`/leaves/${id}/status`, { method: 'PUT', body: JSON.stringify({ status }) }),
+  getEmployeeLeaves: (id) => request(`/leaves/employee/${id}`),
 };

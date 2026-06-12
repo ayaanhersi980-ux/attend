@@ -5,6 +5,7 @@ const navItems = [
   { to: '/attendance', icon: '⏱️', label: 'Mark Attendance' },
   { to: '/employees', icon: '👥', label: 'Employees' },
   { to: '/reports', icon: '📋', label: 'Reports' },
+  { to: '/leaves', icon: '🌴', label: 'Leave Requests' },
 ];
 
 export default function Sidebar() {

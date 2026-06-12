@@ -6,6 +6,7 @@ const initDatabase = require('./config/initDb');
 const { testConnection } = require('./config/db');
 const employeeRoutes = require('./routes/employees');
 const attendanceRoutes = require('./routes/attendance');
+const leaveRoutes = require('./routes/leaves');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -24,6 +25,7 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/employees', employeeRoutes);
 app.use('/api/attendance', attendanceRoutes);
+app.use('/api/leaves', leaveRoutes);
 
 app.use((err, req, res, _next) => {
   console.error(err.stack);

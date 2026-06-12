@@ -26,7 +26,7 @@ async function verify() {
 
     const [tables] = await conn.query('SHOW TABLES');
     const tableNames = tables.map((t) => Object.values(t)[0]);
-    for (const required of ['employees', 'attendance']) {
+    for (const required of ['employees', 'attendance', 'leaves']) {
       if (!tableNames.includes(required)) {
         errors.push(`Missing table: ${required}`);
       } else {

@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import MarkAttendance from './pages/MarkAttendance';
 import Employees from './pages/Employees';
 import Reports from './pages/Reports';
+import Leaves from './pages/Leaves';
 import { useToast } from './utils/helpers';
 import './App.css';
 
@@ -13,6 +14,7 @@ const pageMeta = {
   '/attendance': { title: 'Mark Attendance', subtitle: 'Check in and check out for employees' },
   '/employees': { title: 'Employees', subtitle: 'Manage your team members' },
   '/reports': { title: 'Reports', subtitle: 'View and filter attendance records' },
+  '/leaves': { title: 'Leave Management', subtitle: 'Manage leave requests and status' },
 };
 
 export default function App() {
@@ -31,6 +33,7 @@ export default function App() {
             <Route path="/attendance" element={<MarkAttendance showToast={showToast} />} />
             <Route path="/employees" element={<Employees showToast={showToast} />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/leaves" element={<Leaves showToast={showToast} />} />
           </Routes>
         </main>
       </div>

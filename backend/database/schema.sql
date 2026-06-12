@@ -31,6 +31,19 @@ CREATE TABLE IF NOT EXISTS attendance (
   UNIQUE KEY unique_employee_date (employee_id, date)
 );
 
+CREATE TABLE IF NOT EXISTS leaves (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  employee_id INT NOT NULL,
+  leave_type ENUM('sick', 'casual', 'annual') NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  reason TEXT NOT NULL,
+  status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (employee_id) REFERENCES employees(id) ON DELETE CASCADE
+);
+
 -- Sample employees
 INSERT INTO employees (employee_code, full_name, email, department, position, phone) VALUES
 ('EMP001', 'Sarah Johnson', 'sarah.j@company.com', 'Engineering', 'Senior Developer', '555-0101'),

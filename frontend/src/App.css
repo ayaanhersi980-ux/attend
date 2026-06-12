@@ -25,11 +25,12 @@
   left: 0;
   width: var(--sidebar-width);
   height: 100vh;
-  background: var(--navy);
+  background: var(--sidebar-bg);
   display: flex;
   flex-direction: column;
   z-index: 100;
   box-shadow: var(--shadow-lg);
+  transition: background 0.3s ease;
 }
 
 .sidebar-brand {
@@ -121,28 +122,31 @@
 
 /* Header */
 .top-header {
-  background: var(--white);
+  background: var(--header-bg);
   padding: 16px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
   position: sticky;
   top: 0;
   z-index: 50;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .page-title {
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--heading-color);
+  transition: color 0.3s ease;
 }
 
 .page-subtitle {
   font-size: 0.85rem;
-  color: var(--gray-600);
+  color: var(--text-muted);
   margin-top: 2px;
+  transition: color 0.3s ease;
 }
 
 .header-actions {
@@ -152,13 +156,14 @@
 }
 
 .live-clock {
-  background: var(--mint);
+  background: var(--bg-app);
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading-color);
   font-family: var(--font-heading);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 /* Buttons */
@@ -237,19 +242,21 @@
 
 /* Cards */
 .card {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--border-color);
   overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card-header {
   padding: 20px 24px;
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  transition: border-color 0.3s ease;
 }
 
 .card-header h3 {
@@ -270,15 +277,15 @@
 }
 
 .stat-card {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 24px;
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--border-color);
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease, border-color 0.3s ease;
 }
 
 .stat-card:hover {
@@ -306,18 +313,20 @@
 .stat-info h4 {
   font-size: 0.8rem;
   font-weight: 500;
-  color: var(--gray-600);
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 4px;
+  transition: color 0.3s ease;
 }
 
 .stat-info .stat-value {
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--heading-color);
   line-height: 1;
+  transition: color 0.3s ease;
 }
 
 /* Table */
@@ -331,22 +340,24 @@
 }
 
 .data-table th {
-  background: var(--mint);
+  background: var(--bg-app);
   padding: 14px 16px;
   text-align: left;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--gray-600);
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 2px solid var(--gray-200);
+  border-bottom: 2px solid var(--border-color);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .data-table td {
   padding: 14px 16px;
   font-size: 0.875rem;
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--border-color);
   vertical-align: middle;
+  transition: border-color 0.3s ease;
 }
 
 .data-table tbody tr {
@@ -354,7 +365,7 @@
 }
 
 .data-table tbody tr:hover {
-  background: var(--mint);
+  background: var(--bg-app);
 }
 
 /* Badges */
@@ -383,21 +394,22 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading-color);
   margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.3px;
+  transition: color 0.3s ease;
 }
 
 .form-control {
   width: 100%;
   padding: 10px 14px;
-  border: 2px solid var(--gray-200);
+  border: 2px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.875rem;
-  color: var(--gray-800);
-  background: var(--white);
-  transition: border-color 0.2s ease;
+  color: var(--text-primary);
+  background: var(--bg-input);
+  transition: border-color 0.2s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .form-control:focus {
@@ -432,7 +444,7 @@
 }
 
 .modal {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   width: 90%;
   max-width: 520px;
@@ -440,6 +452,7 @@
   overflow-y: auto;
   box-shadow: var(--shadow-lg);
   animation: fadeIn 0.3s ease;
+  transition: background 0.3s ease;
 }
 
 .modal-header {
@@ -457,17 +470,17 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: var(--mint);
-  color: var(--gray-600);
+  background: var(--bg-app);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.3s ease;
 }
 
 .modal-close:hover {
-  background: var(--gray-200);
+  background: var(--border-color);
 }
 
 .modal-body {
@@ -490,11 +503,12 @@
 }
 
 .employee-select-card {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 28px;
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--border-color);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .employee-select-card h3 {
@@ -511,9 +525,10 @@
 .checkin-status {
   margin-top: 16px;
   padding: 16px;
-  background: var(--mint);
+  background: var(--bg-app);
   border-radius: 10px;
   font-size: 0.875rem;
+  transition: background 0.3s ease;
 }
 
 .checkin-status .time-row {
@@ -523,14 +538,16 @@
 }
 
 .checkin-status .time-label {
-  color: var(--gray-600);
+  color: var(--text-muted);
   font-weight: 500;
+  transition: color 0.3s ease;
 }
 
 .checkin-status .time-value {
   font-weight: 700;
-  color: var(--navy);
+  color: var(--heading-color);
   font-family: var(--font-heading);
+  transition: color 0.3s ease;
 }
 
 /* Employee Avatar */
@@ -557,12 +574,14 @@
 
 .employee-name {
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading-color);
+  transition: color 0.3s ease;
 }
 
 .employee-dept {
   font-size: 0.75rem;
-  color: var(--gray-600);
+  color: var(--text-muted);
+  transition: color 0.3s ease;
 }
 
 /* Filter Bar */
@@ -613,7 +632,8 @@
 .empty-state h3 {
   font-size: 1.1rem;
   margin-bottom: 8px;
-  color: var(--navy);
+  color: var(--heading-color);
+  transition: color 0.3s ease;
 }
 
 /* Toast */
